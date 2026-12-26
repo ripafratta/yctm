@@ -216,10 +216,9 @@ def _parse_channel_item(item: dict[str, Any]) -> ChannelInfo:
 
 def _api_get(api_key: str, path: str, params: dict[str, Any]) -> dict[str, Any]:
     """Esegue una richiesta GET alla YouTube Data API v3."""
-    params["key"] = api_key
     url = f"{_BASE_URL}{path}"
     try:
-        response = httpx.get(url, params=params, timeout=30.0)
+        response = httpx.get(url, params=params, headers={"X-Goog-Api-Key": api_key}, timeout=30.0)
         response.raise_for_status()
         body: dict[str, Any] = response.json()
     except httpx.HTTPStatusError as exc:
